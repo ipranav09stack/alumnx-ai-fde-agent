@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export Alumnx flowcharts as PNG</title>
+<style>
+body{margin:0;padding:32px;background:#f7f9fc;color:#172b49;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:760px;margin:auto}h1{font-size:28px}.card{margin:14px 0;padding:18px;background:white;border:1px solid #dce5f0;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:20px}.card p{margin:3px 0;color:#64758c}.card button{padding:11px 16px;border:0;border-radius:9px;background:#2868e8;color:white;font-size:14px;font-weight:650;cursor:pointer}.note{color:#718096;font-size:13px}
+</style>
+<main>
+  <h1>Download your architecture flowcharts</h1>
+  <p class="note">Each button saves a crisp PNG image for the form upload.</p>
+  <div id="list"></div>
+</main>
+<script>
+const charts=[
+  {url:'/flowchart-1.svg',name:'01_Knowledge_Chat_Flow.png',title:'Knowledge chat'},
+  {url:'/flowchart-2.svg',name:'02_Resume_Job_Matching_Flow.png',title:'Resume to jobs'},
+  {url:'/flowchart-3.svg',name:'03_Feedback_Analytics_Flow.png',title:'Feedback and analytics'}
+];
+document.querySelector('#list').innerHTML=charts.map((c,i)=>`<div class="card"><div><strong>${c.title}</strong><p>Flowchart ${i+1}</p></div><button data-index="${i}">Download PNG</button></div>`).join('');
+document.querySelectorAll('button').forEach(button=>button.addEventListener('click',async()=>{
+  const chart=charts[Number(button.dataset.index)];button.disabled=true;button.textContent='Preparing…';
+  try{
+    const response=await fetch(chart.url);if(!response.ok)throw new Error('Could not load SVG');
+    const svg=await response.text(),blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();
+    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});
+    const canvas=document.createElement('canvas'),scale=2;canvas.width=img.width*scale;canvas.height=img.height*scale;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#f7f9fc';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.scale(scale,scale);ctx.drawImage(img,0,0);URL.revokeObjectURL(url);
+    const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    const download=document.createElement('a');download.href=URL.createObjectURL(png);download.download=chart.name;download.click();setTimeout(()=>URL.revokeObjectURL(download.href),30000);
+    button.textContent='Downloaded';
+  }catch{button.textContent='Could not export';button.disabled=false}
+}));
+</script>
+</html>

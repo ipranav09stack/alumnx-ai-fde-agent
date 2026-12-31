@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img">
+<title>Local Knowledge Base retrieval</title>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7890a3"/></marker><style>text{font-family:Arial,Helvetica,sans-serif;fill:#192d43}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.8px;fill:#128c7e}.title{font-size:31px;font-weight:700}.sub{font-size:15px;fill:#607487}.head{font-size:16px;font-weight:700}.body{font-size:13px;fill:#516477}.notehead{font-size:17px;font-weight:700}.note{font-size:13px;fill:#516477}.card{stroke-width:1.5;rx:15}.arrow{stroke:#7890a3;stroke-width:2.2;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="1200" height="800" fill="#f6f8fb"/>
+<text x="54" y="48" class="eyebrow">ALUMNX AI LABS · AGENT DETAIL FLOW</text>
+<text x="54" y="94" class="title">Local Knowledge Base retrieval</text>
+<text x="54" y="124" class="sub">The server finds evidence before Gemini writes an answer.</text>
+<rect x="54.0" y="230" width="253.5" height="165" class="card" fill="#eaf6f2" stroke="#b8ddd2"/>
+<text x="72.0" y="267" class="head">1 · Question</text>
+<text x="72.0" y="300" class="body">User message</text>
+<text x="72.0" y="324" class="body">+ recent turns</text>
+<text x="72.0" y="348" class="body">in context</text>
+<path d="M311.5 312.5H328.5" class="arrow"/>
+<rect x="333.5" y="230" width="253.5" height="165" class="card" fill="#ffffff" stroke="#cbd8e2"/>
+<text x="351.5" y="267" class="head">2 · Score</text>
+<text x="351.5" y="300" class="body">Question words</text>
+<text x="351.5" y="324" class="body">and curated</text>
+<text x="351.5" y="348" class="body">keywords</text>
+<path d="M591.0 312.5H608.0" class="arrow"/>
+<rect x="613.0" y="230" width="253.5" height="165" class="card" fill="#edf5ff" stroke="#bfd3ee"/>
+<text x="631.0" y="267" class="head">3 · Rank</text>
+<text x="631.0" y="300" class="body">Weighted keyword</text>
+<text x="631.0" y="324" class="body">score for each</text>
+<text x="631.0" y="348" class="body">local chunk</text>
+<path d="M870.5 312.5H887.5" class="arrow"/>
+<rect x="892.5" y="230" width="253.5" height="165" class="card" fill="#f3efff" stroke="#d2c7ed"/>
+<text x="910.5" y="267" class="head">4 · Select</text>
+<text x="910.5" y="300" class="body">Send top 4</text>
+<text x="910.5" y="324" class="body">relevant chunks</text>
+<text x="910.5" y="348" class="body">to Gemini</text>
+<rect x="54" y="458" width="1092" height="242" rx="16" fill="#ffffff" stroke="#d9e2e9" stroke-width="1.5"/>
+<text x="80" y="501" class="notehead">When nothing matches</text>
+<circle cx="86" cy="540" r="4" fill="#128c7e"/>
+<text x="104" y="546" class="note">If retrieval finds no supporting passage, answer locally with:</text>
+<circle cx="86" cy="574" r="4" fill="#128c7e"/>
+<text x="104" y="580" class="note">“I couldn’t find that in the Alumnx Knowledge Base, so I don’t want to guess.”</text>
+<circle cx="86" cy="608" r="4" fill="#128c7e"/>
+<text x="104" y="614" class="note">The assistant does not search the public web for missing facts.</text>
+<text x="54" y="756" class="eyebrow">ALUMNX AI · FLOWCHART DETAIL</text>
+</svg>

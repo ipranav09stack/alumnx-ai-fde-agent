@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fb">
+  <title>Alumnx AI — Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Alumnx home"><span class="brand-mark">a</span><span>alumnx<span class="brand-ai">.ai</span></span></a>
+      <button class="new-chat" id="new-chat"><span>＋</span> New conversation</button>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="nav-item active" data-view="chat"><span>◉</span> AI assistant</button>
+      <button class="nav-item" data-view="dashboard"><span>▦</span> Activity dashboard</button>
+      <div class="side-label recent-label">RECENT CHATS</div>
+      <div id="chat-list" class="chat-list"></div>
+      <div class="sidebar-foot"><div class="avatar">P</div><div><strong>Your workspace</strong><small>Alumnx assistant</small></div><span class="more">•••</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="chat-contact"><span class="contact-avatar">a</span><div><strong>Alumnx AI assistant</strong><small>Answers from the Alumnx Knowledge Base</small></div></div></header>
+      <section id="chat-view" class="view chat-view">
+        <div class="chat-heading"><div><div class="eyebrow">ALUMNX AI LABS</div><h1>Ask Alumnx</h1><p>Questions about the company, programs, projects, or FDE Talent Hunt.</p></div><div class="bot-icon">✳</div></div>
+        <div class="chat-stage">
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <div class="composer-wrap">
+            <div class="upload-preview" id="upload-preview" hidden></div>
+            <form id="chat-form" class="composer">
+              <label class="attach" title="Attach a PDF resume"><input type="file" id="resume-file" accept="application/pdf,.pdf" hidden><span>＋</span></label>
+              <textarea id="message-input" rows="1" placeholder="Ask something about Alumnx..." aria-label="Message"></textarea>
+              <button class="send-button" type="submit" aria-label="Send message">↑</button>
+            </form>
+            <div class="composer-note">Answers use Alumnx’s Knowledge Base. If it doesn’t contain the answer, I’ll tell you.</div>
+            <div class="resume-privacy-note">Resume text is extracted locally. Gemini gets the text; Alumnx Jobs gets a short profile. Use a sample or non-confidential resume.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard-view" class="view dashboard-view" hidden>
+        <div class="analytics-hero"><div class="analytics-brand"><span class="analytics-brand-mark">A</span><strong>Alumnx AI Labs</strong></div><div class="analytics-hero-title"><h1>Agent Analytics Dashboard</h1><p>User interactions, feedback, sentiment, token use, and estimated cost</p></div><span class="analytics-period">Last 14 days · live data</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-label">Total conversations</span><strong id="metric-convos">0</strong><small>browser + WhatsApp threads</small></article>
+          <article class="metric-card"><span class="metric-label">Total queries</span><strong id="metric-queries">0</strong><small>visitor messages</small></article>
+          <article class="metric-card"><span class="metric-label">Total tokens</span><strong id="metric-tokens">0</strong><small>input + output tokens</small></article>
+          <article class="metric-card"><span class="metric-label">Estimated cost</span><strong id="metric-cost">$0.000000</strong><small>USD · configured model rates</small></article>
+        </div>
+        <div class="analytics-summary-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Question types</h2><p>Counts by topic</p></div><span class="panel-icon">⌕</span></div><div id="topic-list" class="topic-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>AI sentiment distribution</h2><p>Conversation context, when human feedback is missing</p></div><span class="panel-icon">◌</span></div><div class="sentiment-layout"><div class="sentiment-donut" id="sentiment-donut"><div><strong id="sentiment-total">0</strong><small>AI evaluated</small></div></div><div class="sentiment-legend" id="sentiment-legend"></div></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Feedback source</h2><p>Human-provided and AI-evaluated</p></div><span class="panel-icon">♡</span></div><div class="source-row"><span>Human provided</span><strong id="human-source-count">0</strong></div><div class="source-track"><span id="human-source-bar"></span></div><div class="source-row"><span>AI evaluated</span><strong id="ai-source-count">0</strong></div><div class="source-track ai"><span id="ai-source-bar"></span></div><div class="human-rating-list" id="human-rating-list"></div></article>
+        </div>
+        <div class="analytics-lower-grid">
+          <article class="panel trend-panel"><div class="panel-heading"><div><h2>Token usage &amp; cost trend</h2><p>Daily usage for the last 14 days</p></div><span class="panel-icon">⌁</span></div><div id="token-cost-trend" class="trend-chart"></div><div class="trend-legend"><span><i class="trend-line-key"></i>Tokens</span><span><i class="trend-bar-key"></i>Estimated cost</span></div></article>
+          <article class="panel recent-panel"><div class="panel-heading"><div><h2>Recent conversations</h2><p>Question, feedback, sentiment source, and total usage by conversation</p></div><span class="panel-icon">◷</span></div><div class="recent-table-wrap"><table class="recent-table"><thead><tr><th>#</th><th>Conversation / latest question</th><th>Queries</th><th>Feedback / sentiment</th><th>Source</th><th>Tokens in / out</th><th>Cost</th></tr></thead><tbody id="recent-conversation-table"></tbody></table></div></article>
+        </div>
+        <div class="panel whatsapp-panel"><div class="panel-heading"><div><h2>WhatsApp connection</h2><p id="whatsapp-status">Checking connection settings…</p></div><span class="panel-icon">◉</span></div><small id="whatsapp-setup-hint">WhatsApp needs Alumnx’s Meta business credentials and a public HTTPS address for this app.</small></div>
+        <div class="notice"><span>ⓘ</span><div><strong>How usage is counted</strong><p>Knowledge search runs locally and uses 0 model tokens. Gemini reports the tokens used to prepare and generate each answer. Costs are estimates at the selected model’s standard list rate; organizer credits or account pricing may differ.</p></div></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

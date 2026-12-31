@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: alumnx-ai-fde-agent
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: GEMINI_FDE_TALENT_HUNT_KEY
+        sync: false
+      - key: ALUMNX_JOBS_MCP_URL
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_BASE_URL
+        value: https://fde-talent-hunt-geminikeys.onrender.com
